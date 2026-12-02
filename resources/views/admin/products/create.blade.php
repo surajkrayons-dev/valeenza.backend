@@ -629,12 +629,21 @@
                             <div class="col-md-12 mb-3">
 
                                 <label>Shipping Info</label>
-
-
-
                                 <textarea name="shipping_info" class="form-control"
                                     placeholder="Example: Free delivery across India within 5-7 days."></textarea>
 
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="return_exchange">Return & Exchange</label>
+                                <textarea id="return_exchange" name="return_exchange" class="form-control" rows="3"
+                                    placeholder="Example: Returns and exchanges are accepted within 7 days of delivery for unused items in original packaging."></textarea>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="disclaimer">Disclaimer</label>
+                                <textarea id="disclaimer" name="disclaimer" class="form-control" rows="3"
+                                    placeholder="Example: Product images are for reference only. Natural variations in color and appearance may occur."></textarea>
                             </div>
 
 

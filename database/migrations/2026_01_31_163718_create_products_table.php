@@ -29,6 +29,8 @@ return new class extends Migration
 
             $table->json('specifications')->nullable();
             // example: [{"title":"Color","value":"Yellow"}]
+            $table->longText('return_exchange')->nullable();
+            $table->longText('disclaimer')->nullable();
 
             $table->json('faq')->nullable();
             // example: [{"question":"Who can wear?","answer":"Anyone with strong Jupiter"}]

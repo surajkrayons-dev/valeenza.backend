@@ -646,12 +646,19 @@
                             <div class="col-md-12 mb-3">
 
                                 <label>Shipping Info</label>
-
-
-
                                 <textarea name="shipping_info" class="form-control"
                                     placeholder="Example: Free delivery across India within 5-7 days.">{{ $product->shipping_info }}</textarea>
 
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="return_exchange">Return & Exchange</label>
+                                <textarea id="return_exchange" name="return_exchange" class="form-control" rows="3">{{ $product->return_exchange }}</textarea>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label for="disclaimer">Disclaimer</label>
+                                <textarea id="disclaimer" name="disclaimer" class="form-control" rows="3">{{ $product->disclaimer }}</textarea>
                             </div>
 
 

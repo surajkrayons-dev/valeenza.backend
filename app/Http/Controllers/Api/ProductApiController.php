@@ -76,6 +76,8 @@ class ProductApiController extends Controller
 
             'ratti_options' => $product->ratti_options,
             'specifications' => $product->specifications,
+            'return_exchange' => $product->return_exchange,
+            'disclaimer' => $product->disclaimer,
             'faq' => $product->faq,
 
             'lab_certificates' => collect(

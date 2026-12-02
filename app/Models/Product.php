@@ -27,6 +27,8 @@ class Product extends Model
         'purity',
 
         'specifications',
+        'return_exchange',
+        'disclaimer',
         'faq',
 
         'rating_avg',

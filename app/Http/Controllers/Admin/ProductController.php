@@ -12,6 +12,11 @@ use DB;
 
 class ProductController extends AdminController
 {
+    private const POLICY_FIELD_RULES = [
+        'return_exchange' => 'nullable|string',
+        'disclaimer' => 'nullable|string',
+    ];
+
     public function getIndex(Request $request)
     {
         return view('admin.products.index');
@@ -102,6 +107,7 @@ class ProductController extends AdminController
             'purity' => 'nullable|string',
 
             'specifications' => 'nullable|array',
+            ...self::POLICY_FIELD_RULES,
             'faq' => 'nullable|array',
 
             'shipping_info' => 'nullable|string',
@@ -209,6 +215,8 @@ class ProductController extends AdminController
                 'purity' => $request->purity,
 
                 'specifications' => $this->normalizeSpecifications($request->specifications),
+                'return_exchange' => $request->input('return_exchange'),
+                'disclaimer' => $request->input('disclaimer'),
                 'faq' => $this->normalizeFaq($request->faq),
 
                 'shipping_info' => $request->shipping_info,
@@ -310,6 +318,8 @@ class ProductController extends AdminController
             'code' => 'required|max:100|unique:products,code,' . $product->id,
             'name' => 'required|max:255',
             'slug' => 'required|unique:products,slug,' . $product->id,
+
+            ...self::POLICY_FIELD_RULES,
 
             'ratti_options' => 'nullable|array',
             'ratti_options.*.ratti' => 'required|numeric',
@@ -520,6 +530,12 @@ class ProductController extends AdminController
             */
             if ($quantityPricingProvided) {
                 $updateData['quantity_pricing'] = $quantityPricing;
+            }
+
+            foreach (['return_exchange', 'disclaimer'] as $field) {
+                if ($request->exists($field)) {
+                    $updateData[$field] = $request->input($field);
+                }
             }
 
             $product->update($updateData);
